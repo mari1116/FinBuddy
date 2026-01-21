@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinBuddy - პერსონალური ფინანსების ასისტენტი</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="cookie-banner" class="cookie-banner">
+        <p>🍪 საიტი იყენებს Cookies მომსახურების გასაუმჯობესებლად.</p>
+        <button id="close-cookie">ვეთანხმები</button>
+    </div>
+
+    <section id="auth-section">
+        <div class="auth-card">
+            <div id="login-box">
+                <div class="logo-area">
+                    <div class="logo-icon">FB</div>
+                    <h2>FinBuddy</h2>
+                    <p>ავტორიზაცია</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>ელ-ფოსტა</label>
+                        <input type="email" id="l-email" placeholder="example@gmail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>პაროლი</label>
+                        <input type="password" id="l-pass" placeholder="******" required>
+                    </div>
+                    <button type="submit" class="primary-btn">შესვლა</button>
+                </form>
+                <p class="switch-text">არ გაქვს ანგარიში? <a href="#" id="show-reg">დარეგისტრირდი</a></p>
+            </div>
+
+            <div id="reg-box" style="display: none;">
+                <div class="logo-area">
+                    <div class="logo-icon">FB</div>
+                    <h2>რეგისტრაცია</h2>
+                </div>
+                <form id="reg-form">
+                    <div class="input-group">
+                        <label>სახელი</label>
+                        <input type="text" id="r-name" placeholder="თქვენი სახელი" required>
+                    </div>
+                    <div class="input-group">
+                        <label>ელ-ფოსტა</label>
+                        <input type="email" id="r-email" placeholder="mail@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>პაროლი (მინ. 6 სიმბოლო)</label>
+                        <input type="password" id="r-pass" minlength="6" required>
+                    </div>
+                    <button type="submit" class="primary-btn">შექმენი ანგარიში</button>
+                </form>
+                <p class="switch-text">უკვე გაქვს ანგარიში? <a href="#" id="show-login">შესვლა</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app-section" style="display: none;">
+        <header>
+            <div class="header-content">
+                <div class="user-info">
+                    <h2 id="hello-user">გამარჯობა!</h2>
+                    <p id="current-page-title">მთავარი პანელი</p>
+                </div>
+                <div class="burger" id="burger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </header>
+
+        <nav id="sidebar" class="sidebar">
+            <div class="nav-brand">FinBuddy Pro</div>
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="home">🏠 მთავარი</a></li>
+                <li><a href="#" class="nav-link" data-page="stats">📊 ანალიტიკა</a></li>
+                <li><a href="#" class="nav-link" data-page="goals">🎯 მიზნები</a></li>
+                <li><a href="#" class="nav-link" data-page="tips">💡 რჩევები</a></li>
+                <li><a href="#" class="nav-link" data-page="settings">⚙️ პარამეტრები</a></li>
+                <li class="logout-li"><a href="#" id="logout">🚪 გამოსვლა</a></li>
+            </ul>
+        </nav>
+
+        <main class="container">
+            <div id="home" class="page">
+                <div class="balance-card shadow-lg">
+                    <div class="bal-row">
+                        <div>
+                            <span>მიმდინარე ბალანსი</span>
+                            <h3>14,520.00 ₾</h3>
+                        </div>
+                        <div class="text-right">
+                            <span>თვის ხარჯი</span>
+                            <h3 class="red-text">-2,410.50 ₾</h3>
+                        </div>
+                    </div>
+                    <div class="progress-info">
+                        <span>ლიმიტის ათვისება</span>
+                        <span>30%</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-bar" id="main-progress"></div></div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="mini-card">
+                        <small>შემოსავალი</small>
+                        <p class="green-text">+4,200 ₾</p>
+                    </div>
+                    <div class="mini-card">
+                        <small>დაზოგილი</small>
+                        <p class="blue-text">1,100 ₾</p>
+                    </div>
+                </div>
+
+                <div class="recent-activity card">
+                    <div class="card-header">
+                        <h3>ბოლო ტრანზაქციები</h3>
+                        <button class="text-btn">ყველა</button>
+                    </div>
+                    <div id="api-list">იტვირთება...</div>
+                </div>
+                <div class="card add-expense-section shadow">
+    <h3>💸 ხარჯის დამატება</h3>
+    <form id="expense-form" class="expense-form">
+        <div class="input-row">
+            <input type="text" id="exp-name" placeholder="რაში დახარჯეთ?" required>
+            <input type="number" id="exp-amount" placeholder="თანხა (₾)" required>
+        </div>
+        <select id="exp-category">
+            <option value="🍔 საკვები">🍔 საკვები</option>
+            <option value="🚗 ტრანსპორტი">🚗 ტრანსპორტი</option>
+            <option value="🏠 კომუნალურები">🏠 კომუნალურები</option>
+            <option value="🎬 გართობა">🎬 გართობა</option>
+        </select>
+        <button type="submit" class="primary-btn">დამატება</button>
+    </form>
+</div>
+            </div>
+
+            <div id="stats" class="page" style="display: none;">
+                <div class="card shadow">
+                    <h3>ყოველკვირეული ხარჯების დინამიკა</h3>
+                    <p class="sub-text">თქვენი აქტივობა ბოლო 7 დღის განმავლობაში</p>
+                    <div class="chart-container">
+                        <div class="bar" style="height: 40%"><span>ორშ</span></div>
+                        <div class="bar active" style="height: 85%"><span>სამშ</span></div>
+                        <div class="bar" style="height: 55%"><span>ოთხ</span></div>
+                        <div class="bar" style="height: 95%"><span>ხუთ</span></div>
+                        <div class="bar" style="height: 70%"><span>პარ</span></div>
+                        <div class="bar" style="height: 30%"><span>შაბ</span></div>
+                        <div class="bar" style="height: 20%"><span>კვი</span></div>
+                    </div>
+                </div>
+                <div class="card shadow mt-20">
+                    <h3>კატეგორიების მიხედვით</h3>
+                    <ul class="cat-list">
+                        <li><span>🍔 საკვები</span> <strong>450 ₾</strong></li>
+                        <li><span>🚗 ტრანსპორტი</span> <strong>280 ₾</strong></li>
+                        <li><span>🏠 კომუნალურები</span> <strong>190 ₾</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="goals" class="page" style="display: none;">
+                <div class="card shadow">
+                    <h3>დაზოგვის მიზნები</h3>
+                    <div class="goal-item">
+                        <div class="goal-header">
+                            <span>🚗 ახალი ავტომობილი</span>
+                            <span>33%</span>
+                        </div>
+                        <div class="progress-bg"><div class="progress-bar" style="width: 33%; background: #2ecc71;"></div></div>
+                        <small>დაგროვილია: 5,000 / 15,000 ₾</small>
+                    </div>
+                    <div class="goal-item mt-20">
+                        <div class="goal-header">
+                            <span>✈️ მოგზაურობა ევროპაში</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bg"><div class="progress-bar" style="width: 60%; background: #3498db;"></div></div>
+                        <small>დაგროვილია: 1,200 / 2,000 ₾</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tips" class="page" style="display: none;">
+    <div class="card shadow">
+        <h3>💡 ფინანსური სახელმძღვანელო</h3>
+        <div class="tips-grid">
+            <div class="tip-box">
+                <strong>50/30/20 წესი</strong>
+                <p>50% საჭიროებებზე, 30% სურვილებზე და 20% დაზოგვაზე.</p>
+            </div>
+            <div class="tip-box">
+                <strong>გადაუდებელი ფონდი</strong>
+                <p>შეინახეთ 3-6 თვის სამყოფი თანხა გაუთვალისწინებელი შემთხვევებისთვის.</p>
+            </div>
+            <div class="tip-box">
+                <strong>ავტომატური დაზოგვა</strong>
+                <p>ჩართეთ ბანკში ავტომატური გადარიცხვა დანაზოგის ანგარიშზე.</p>
+            </div>
+            <div class="tip-box">
+                <strong>ინფლაციის ჰეჯირება</strong>
+                <p>არ შეინახოთ დიდი ნაღდი ფული, გამოიყენეთ ანაბარი ან აქციები.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow chat-section">
+        <h3>🤖 AI ფინანსური ასისტენტი</h3>
+        <p class="sub-text">მოგვწერეთ თქვენი პრობლემა და ჩვენი AI მოგცემთ რჩევას.</p>
+        
+        <div id="chat-window" class="chat-window">
+            <div class="msg ai-msg">გამარჯობა! მე ვარ FinBuddy AI. რა ფინანსური პრობლემა გაწუხებთ?</div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="მაგ: ბევრი ხარჯი მაქვს კვებაში...">
+            <button id="send-chat" class="primary-btn">კითხვა</button>
+        </div>
+    </div>
+</div>
+            </div>
+
+            <div id="settings" class="page" style="display: none;">
+                <div class="card shadow">
+                    <h3>ანგარიშის მართვა</h3>
+                    <div class="setting-row">
+                        <span>ენა</span>
+                        <select><option>ქართული</option><option>English</option></select>
+                    </div>
+                    <div class="setting-row">
+                        <span>ვალუტა</span>
+                        <strong>GEL (₾)</strong>
+                    </div>
+                    <button class="primary-btn mt-20">მონაცემების განახლება</button>
+                </div>
+            </div>
+            
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-inner">
+                <div class="f-brand">FinBuddy Pro v2.0</div>
+                <div class="f-links">
+                    <a href="#">დახმარება</a> | <a href="#">კონფიდენციალურობა</a>
+                </div>
+                <p>&copy; 2026 ყველა უფლება დაცულია.</p>
+            </div>
+        </footer>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
